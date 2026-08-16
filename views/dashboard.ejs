@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · Antara Todo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen">
+
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+
+  <!-- Navbar -->
+  <header class="relative z-10 glass mx-4 mt-6 md:mx-10 md:mt-8 px-7 py-5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl btn-accent flex items-center justify-center font-display font-bold text-xl">A</div>
+      <span class="font-display font-bold text-2xl tracking-tight">Antara Todo</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-base hidden sm:inline" style="color: var(--text-muted)">
+        Halo, <span class="font-semibold" style="color: var(--text-main)"><%= username %></span>
+      </span>
+      <button id="logoutBtn" class="btn-ghost text-base px-5 py-2.5">Keluar</button>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 md:px-10 py-8 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-6">
+
+    <!-- ===== Panel Kategori ===== -->
+    <section class="glass p-7 h-fit">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-display font-bold text-xl">Kategori</h2>
+        <span class="font-mono text-sm" style="color: var(--text-muted)" id="categoryCount">0</span>
+      </div>
+
+      <form id="categoryForm" class="flex gap-2.5 mb-5">
+        <input type="text" id="categoryInput" placeholder="Nama kategori..."
+          class="glass-input flex-1 min-w-0 px-4 py-3 text-base" required />
+        <input type="color" id="categoryColor" value="#3b82f6"
+          class="w-12 h-12 rounded-lg bg-transparent border border-white/15 cursor-pointer" />
+        <button type="submit" class="btn-accent px-4 py-3 text-base shrink-0">+</button>
+      </form>
+
+      <div id="categoryList" class="space-y-2.5">
+        <button data-id="" class="category-pill active w-full text-left px-4 py-3 text-base flex items-center justify-between" onclick="selectCategory(null, this)">
+          <span>Semua Todo</span>
+        </button>
+      </div>
+
+      <p id="categoryEmpty" class="hidden text-sm mt-4" style="color: var(--text-muted)">
+        Belum ada kategori. Tambahin dulu di atas ✨
+      </p>
+    </section>
+
+    <!-- ===== Panel Todo ===== -->
+    <section class="glass p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-display font-bold text-xl" id="panelTitle">Semua Todo</h2>
+        <span class="font-mono text-sm" style="color: var(--text-muted)" id="todoCount">0 tugas</span>
+      </div>
+
+      <form id="todoForm" class="flex gap-2.5 mb-6">
+        <input type="text" id="todoInput" placeholder="Mau ngerjain apa hari ini?"
+          class="glass-input flex-1 min-w-0 px-5 py-3.5 text-base" required />
+        <select id="todoCategorySelect" class="glass-input px-4 py-3.5 text-base hidden sm:block">
+          <option value="">Tanpa kategori</option>
+        </select>
+        <button type="submit" class="btn-accent px-7 py-3.5 text-base shrink-0">Tambah</button>
+      </form>
+
+      <div class="flex gap-2.5 mb-5 text-sm">
+        <button data-filter="all" class="filter-btn btn-ghost px-4 py-2 active" onclick="setStatusFilter('all', this)">Semua</button>
+        <button data-filter="false" class="filter-btn btn-ghost px-4 py-2" onclick="setStatusFilter('false', this)">Belum selesai</button>
+        <button data-filter="true" class="filter-btn btn-ghost px-4 py-2" onclick="setStatusFilter('true', this)">Selesai</button>
+      </div>
+
+      <div id="todoList" class="space-y-3 max-h-[55vh] overflow-y-auto scrollbar-thin pr-1"></div>
+
+      <div id="todoEmpty" class="hidden text-center py-14">
+        <p class="text-base" style="color: var(--text-muted)">Belum ada todo di sini. Tambahin satu, yuk.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

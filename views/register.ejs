@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · Antara Todo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-10">
+
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+
+  <div class="relative z-10 w-full max-w-lg">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-3 mb-4">
+        <div class="w-14 h-14 rounded-2xl btn-accent flex items-center justify-center font-display font-bold text-2xl">A</div>
+        <span class="font-display font-bold text-3xl tracking-tight">Antara Todo</span>
+      </div>
+      <p class="text-base" style="color: var(--text-muted)">Bikin akun buat mulai nyusun tugas</p>
+    </div>
+
+    <div class="glass p-10">
+      <h1 class="font-display font-bold text-3xl mb-2">Buat akun</h1>
+      <p class="text-base mb-8" style="color: var(--text-muted)">Cukup username & password</p>
+
+      <div id="alertBox" class="hidden mb-5 text-base px-5 py-3.5 rounded-xl"></div>
+
+      <form id="registerForm" class="space-y-6">
+        <div>
+          <label class="text-sm font-medium block mb-2" style="color: var(--text-muted)">Username</label>
+          <input type="text" name="username" required minlength="3" autocomplete="username"
+            class="glass-input w-full px-5 py-3.5 text-base" placeholder="mis. rizki" />
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-2" style="color: var(--text-muted)">Password</label>
+          <input type="password" name="password" required minlength="6" autocomplete="new-password"
+            class="glass-input w-full px-5 py-3.5 text-base" placeholder="minimal 6 karakter" />
+        </div>
+        <button type="submit" id="submitBtn" class="btn-accent w-full py-3.5 text-base mt-3">
+          Daftar
+        </button>
+      </form>
+
+      <p class="text-center text-base mt-8" style="color: var(--text-muted)">
+        Udah punya akun?
+        <a href="/login" class="font-semibold" style="color: var(--accent-light)">Masuk</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const alertBox = document.getElementById("alertBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showAlert(message, ok) {
+      alertBox.textContent = message;
+      alertBox.className =
+        "mb-5 text-base px-5 py-3.5 rounded-xl " +
+        (ok
+          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+          : "bg-red-500/15 text-red-300 border border-red-500/30");
+      alertBox.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memproses...";
+
+      const body = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const json = await res.json();
+
+        if (!json.success) {
+          showAlert(json.message || "Registrasi gagal", false);
+        } else {
+          showAlert("Akun berhasil dibuat, silakan login", true);
+          setTimeout(() => (window.location.href = "/login"), 800);
+          return;
+        }
+      } catch (err) {
+        showAlert("Gagal terhubung ke server", false);
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Daftar";
+    });
+  </script>
+</body>
+</html>
